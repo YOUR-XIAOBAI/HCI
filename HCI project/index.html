@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSphere - HCI Project Team 39</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#10b981', // Emerald 500
+                        secondary: '#3b82f6', // Blue 500
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        section { scroll-margin-top: 100px; } /* Prevent navbar from hiding section titles, increased for better visibility */
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">S</div>
+                    <span class="font-bold text-xl tracking-tight text-dark">SmartSphere</span>
+                </div>
+                <div class="hidden md:flex space-x-2 text-sm font-medium desktop-nav">
+                    <a href="#problem" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Problem</a>
+                    <a href="#solution" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Solution</a>
+                    <a href="#persona" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">User Persona</a>
+                    <a href="#principles" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Design Principles</a>
+                    <a href="#storyboard" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Storyboard</a>
+                    <a href="#sketches" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Sketches</a>
+                    <a href="#prototype" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Prototype</a>
+                    <a href="#evaluation" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Evaluation</a>
+                    <a href="#demo" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Demo</a>
+                    <a href="#conclusion" class="px-3 py-1.5 text-gray-600 hover:text-primary transition-all rounded-md">Conclusion</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center shadow-lg">
+                <a href="#problem" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Problem</a>
+                <a href="#solution" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Solution</a>
+                <a href="#principles" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Principles</a>
+                <a href="#sketches" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Sketches</a>
+                <a href="#prototype" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Prototype</a>
+                <a href="#demo" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Demo</a>
+                <a href="#conclusion" class="block px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-primary rounded-md">Conclusion</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 bg-gradient-to-br from-gray-50 via-white to-green-50 overflow-hidden relative">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/10 blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6 border border-primary/20">
+                TFB2033 HCI Class Project - Jan 2026
+            </span>
+            
+            <!-- 1. 精简并强化的主标题 -->
+            <h1 class="text-4xl md:text-5xl font-extrabold text-dark tracking-tight mb-6 leading-tight">
+                SmartSphere: A Voice-based Smart Room Assistant <br class="hidden md:block"/> for Elderly Home Safety
+            </h1>
+            
+            <!-- 2. 保留的问题说明 (Problem Statement) -->
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-gray-600 mb-10 leading-relaxed border-l-4 border-primary bg-primary/5 p-4 rounded-r-lg text-left">
+                <strong class="text-dark">Problem Statement:</strong> Many elderly individuals living alone struggle to manage home appliances safely due to declining memory and limited mobility.
+            </p>
+            
+            <!-- 3. 全新的 3 卡片布局 (Three Highlights) -->
+            <div class="mt-4 mb-10 grid md:grid-cols-3 gap-6 text-left max-w-5xl mx-auto">
+                
+                <!-- Card 1: Target Users -->
+                <div class="bg-white/80 p-6 rounded-2xl backdrop-blur-sm border border-white/50 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-dark mb-3 flex items-center"><i class="fas fa-users text-primary mr-2"></i>Target Users</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Elderly individuals <strong>aged 65–85</strong> living alone with reduced memory and motor abilities.</p>
+                </div>
+
+                <!-- Card 2: Key Tasks -->
+                <div class="bg-white/80 p-6 rounded-2xl backdrop-blur-sm border border-white/50 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-dark mb-3 flex items-center"><i class="fas fa-tasks text-primary mr-2"></i>Key Tasks</h3>
+                    <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                        <li>Turn appliances on or off</li>
+                        <li>Check appliance status</li>
+                        <li>Use voice commands</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Project Goal -->
+                <div class="bg-white/80 p-6 rounded-2xl backdrop-blur-sm border border-white/50 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-dark mb-3 flex items-center"><i class="fas fa-bullseye text-primary mr-2"></i>Project Goal</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Design an accessible smart home interface that reduces cognitive load and improves home safety.</p>
+                </div>
+            </div>
+
+            <!-- 按钮组保持不变 -->
+            <div class="flex justify-center gap-4">
+                <a href="#prototype" class="px-8 py-3 bg-primary text-white font-semibold rounded-full shadow-lg hover:bg-emerald-600 transition-all hover:-translate-y-1">View Prototype</a>
+                <a href="#demo" class="px-8 py-3 bg-white text-gray-800 font-semibold rounded-full shadow-md border border-gray-200 hover:bg-gray-50 transition-all">Watch Demo</a>
+            </div>
+
+            <!-- Team Members -->
+            <div class="mt-10 pt-6 border-t border-gray-200">
+                <div class="flex flex-wrap justify-center gap-8">
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full mb-3 flex items-center justify-center text-gray-500 font-bold"><i class="fas fa-user"></i></div>
+                        <span class="text-sm font-medium">Bai JiaMing</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full mb-3 flex items-center justify-center text-gray-500 font-bold"><i class="fas fa-user"></i></div>
+                        <span class="text-sm font-medium">Liao JinRun</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full mb-3 flex items-center justify-center text-gray-500 font-bold"><i class="fas fa-user"></i></div>
+                        <span class="text-sm font-medium">Pang Yiyang</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full mb-3 flex items-center justify-center text-gray-500 font-bold"><i class="fas fa-user"></i></div>
+                        <span class="text-sm font-medium">Ayman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-dark mb-6 text-center">The Problem</h2>
+                
+                <!-- 1. 第一段 Problem（关注 user difficulty） -->
+                <p class="text-gray-600 mb-6 leading-relaxed text-center text-lg">
+                    Many elderly individuals living alone struggle to manage modern smart home systems. Simple daily tasks such as turning off appliances or checking device status can become confusing, increasing the risk of accidents and energy waste.
+                </p>
+                
+                <!-- 2. 蓝色 Societal Relevance（精简提炼） -->
+                <div class="bg-blue-50 border-l-4 border-secondary p-5 rounded-r-lg mb-6 shadow-sm">
+                    <h4 class="font-bold text-blue-900 mb-1"><i class="fas fa-globe-asia mr-2"></i>Societal Relevance (Betterment of Society)</h4>
+                    <p class="text-blue-800 text-sm">With the rapid growth of the global aging population, helping elderly individuals live safely and independently at home has become an important societal challenge.</p>
+                </div>
+
+                <!-- 3. 红色痛点（加入 usability 核心词） -->
+                <div class="bg-red-50 border-l-4 border-red-400 p-6 rounded-r-lg mb-8 shadow-sm">
+                    <p class="text-red-800 font-medium text-lg">Current smart home systems are hardware-centric and fragmented, creating significant <strong>usability barriers</strong> for elderly users with low digital literacy.</p>
+                </div>
+                
+                <!-- 4. 三个问题卡片（融合 Nielsen HCI 原则） -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                        <i class="fas fa-layer-group text-red-400 text-3xl mb-4"></i>
+                        <h4 class="font-bold text-dark mb-2">Complex Navigation</h4>
+                        <p class="text-gray-600 text-sm mb-4">Users must switch between multiple apps and menus to control devices, making simple tasks unnecessarily complicated.</p>
+                        <div class="mt-auto pt-3 border-t border-gray-50">
+                            <span class="text-xs font-semibold text-primary flex items-center"><i class="fas fa-arrow-right mr-2"></i> User Control & Freedom</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                        <i class="fas fa-brain text-red-400 text-3xl mb-4"></i>
+                        <h4 class="font-bold text-dark mb-2">High Cognitive Load</h4>
+                        <p class="text-gray-600 text-sm mb-4">Users must remember device names and statuses from text-heavy lists, increasing mental effort.</p>
+                        <div class="mt-auto pt-3 border-t border-gray-50">
+                            <span class="text-xs font-semibold text-primary flex items-center"><i class="fas fa-arrow-right mr-2"></i> Recognition vs Recall</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                        <i class="fas fa-eye-slash text-red-400 text-3xl mb-4"></i>
+                        <h4 class="font-bold text-dark mb-2">Lack of Visual Mapping</h4>
+                        <p class="text-gray-600 text-sm mb-4">Current interfaces do not visually represent the real room environment, making it difficult for users to relate digital controls to physical appliances.</p>
+                        <div class="mt-auto pt-3 border-t border-gray-50">
+                            <span class="text-xs font-semibold text-primary flex items-center"><i class="fas fa-arrow-right mr-2"></i> Match System & Real World</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 核心加分点：Design Challenge -->
+                <div class="mt-12 bg-dark text-white p-8 md:p-10 rounded-3xl text-center shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-bl-full z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary/20 rounded-tr-full z-0"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-primary font-bold uppercase tracking-widest text-sm mb-4"><i class="fas fa-flag-checkered mr-2"></i>Design Challenge</h3>
+                        <p class="text-xl md:text-2xl font-medium leading-relaxed italic">
+                            "How can we design a smart home interface that reduces cognitive load and allows elderly users to easily understand and control their home environment?"
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-10 rounded-3xl border border-gray-100 shadow-xl relative overflow-hidden max-w-4xl mx-auto">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-primary/10 rounded-bl-full z-0"></div>
+                <div class="relative z-10">
+                    <div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-md"><i class="fas fa-lightbulb"></i></div>
+                    
+                    <!-- 1. 标题更“Problem-driven” (复杂度与可用性导向) -->
+                    <h2 class="text-3xl font-bold text-dark mb-4">Our Solution: Reducing Smart Home Complexity for Elderly Users</h2>
+                    
+                    <!-- 2. 第一段强调 Interaction Design & Interface -->
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        SmartSphere is a smart room assistant designed to help elderly users easily understand and control home appliances through a <strong>visual room interface</strong> and <strong>natural voice interaction</strong>.
+                    </p>
+                    
+                    <!-- 3. 强化 HCI 核心理论 (Recognition vs Recall) -->
+                    <div class="bg-green-50 p-6 rounded-2xl mb-8 border border-green-100 shadow-sm">
+                        <h4 class="font-bold text-green-900 mb-2">Why is this more suitable for the elderly?</h4>
+                        <p class="text-sm text-green-800 leading-relaxed">Traditional smart home systems often require users to navigate complex menus and remember device names. SmartSphere <strong>reduces cognitive load</strong> by presenting a visual digital twin of the room, allowing elderly users to <strong>recognize</strong> appliances through familiar spatial layouts rather than <strong>recalling</strong> device names.</p>
+                    </div>
+                    
+                    <!-- 4. 三个模块解释：聚焦用户价值 (User Value) -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                            <i class="fas fa-cube text-primary text-3xl mb-4"></i>
+                            <h4 class="font-bold text-gray-800 mb-2">Digital Twin</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Allows users to interact with appliances through a visual room layout that matches their real environment.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                            <i class="fas fa-microphone-alt text-primary text-3xl mb-4"></i>
+                            <h4 class="font-bold text-gray-800 mb-2">Voice AI</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Enables elderly users to control appliances through natural speech without navigating complex menus.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                            <i class="fas fa-shield-heart text-primary text-3xl mb-4"></i>
+                            <h4 class="font-bold text-gray-800 mb-2">Safety Alerts</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Provides real-time warnings when potential hazards are detected, such as leaving the stove on.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Persona -->
+    <section id="persona" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <!-- 1️⃣ Basic Profile & Background Area -->
+                <div class="bg-slate-800 p-8 md:p-10 text-white flex flex-col md:flex-row items-center md:items-start gap-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl"></div>
+                    
+                    <!-- Avatar -->
+                    <div class="flex-shrink-0 z-10">
+                        <img src="https://ui-avatars.com/api/?name=Lim+Wei+Seng&background=0D8ABC&color=fff&size=150" alt="Mr. Lim" class="w-32 h-32 rounded-full border-4 border-white/20 shadow-lg object-cover">
+                    </div>
+                    
+                    <!-- Info & Background -->
+                    <div class="flex-1 text-center md:text-left z-10">
+                        <h3 class="text-3xl font-bold mb-3">Mr. Lim Wei Seng</h3>
+                        
+                        <!-- Tags -->
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3 mb-5">
+                            <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-medium tracking-wide"><i class="fas fa-calendar-alt mr-1"></i> 72 Years Old</span>
+                            <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-medium tracking-wide"><i class="fas fa-briefcase mr-1"></i> Retired Teacher</span>
+                            <span class="px-3 py-1.5 bg-white/10 rounded-full text-xs font-medium tracking-wide"><i class="fas fa-home mr-1"></i> Lives Alone</span>
+                            <span class="px-3 py-1.5 bg-red-500/20 text-red-200 border border-red-500/30 rounded-full text-xs font-medium tracking-wide"><i class="fas fa-mobile-alt mr-1"></i> Low Digital Literacy</span>
+                        </div>
+                        
+                        <!-- Background -->
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10">
+                            <h4 class="text-sm font-bold text-slate-300 mb-1 uppercase tracking-wider">Background</h4>
+                            <p class="text-slate-200 text-sm leading-relaxed">
+                                Mr. Lim lives alone after his children moved overseas. He performs most daily activities independently but occasionally forgets to turn off electrical appliances such as the stove or lights. He values independence but finds modern smart home applications difficult to understand.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2️⃣ Middle Grid (Goals, Pain Points, Tech Behavior) -->
+                <div class="p-8 md:p-10 grid md:grid-cols-3 gap-8 border-b border-gray-100">
+                    <!-- Goals -->
+                    <div class="bg-green-50/50 p-5 rounded-2xl border border-green-50">
+                        <h4 class="text-primary font-bold mb-4 flex items-center text-lg border-b border-green-100 pb-2"><i class="fas fa-bullseye mr-2 text-xl"></i> Goals</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Maintain independence while living alone</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Easily control home appliances</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Ensure home safety without complicated technology</li>
+                        </ul>
+                    </div>
+                    <!-- Pain Points -->
+                    <div class="bg-red-50/50 p-5 rounded-2xl border border-red-50">
+                        <h4 class="text-red-500 font-bold mb-4 flex items-center text-lg border-b border-red-100 pb-2"><i class="fas fa-frown mr-2 text-xl"></i> Pain Points</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-times text-red-400 mt-1 mr-2"></i> Smart home apps have too many menus and settings</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-times text-red-400 mt-1 mr-2"></i> Difficult to remember device names</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-times text-red-400 mt-1 mr-2"></i> Interfaces rely heavily on text rather than visual representation</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-times text-red-400 mt-1 mr-2"></i> Fear of making mistakes when using unfamiliar technology</li>
+                        </ul>
+                    </div>
+                    <!-- Tech Usage -->
+                    <div class="bg-blue-50/50 p-5 rounded-2xl border border-blue-50">
+                        <h4 class="text-secondary font-bold mb-4 flex items-center text-lg border-b border-blue-100 pb-2"><i class="fas fa-mobile-alt mr-2 text-xl"></i> Tech Usage</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-chevron-right text-secondary mt-1 mr-2"></i> Uses a smartphone mainly for calls and messaging</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-chevron-right text-secondary mt-1 mr-2"></i> Occasionally uses voice assistants</li>
+                            <li class="flex items-start text-sm text-gray-700"><i class="fas fa-chevron-right text-secondary mt-1 mr-2"></i> Prefers simple and intuitive interfaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3️⃣ Bottom: Design Implications (The HCI Goldmine) -->
+                <div class="p-8 md:p-10 bg-gradient-to-br from-primary/5 to-transparent">
+                    <h4 class="text-dark font-bold mb-4 flex items-center text-xl"><i class="fas fa-lightbulb text-amber-500 mr-2 text-2xl"></i> Design Implications <span class="text-sm font-normal text-gray-500 ml-2">(Based on Nielsen's Heuristics)</span></h4>
+                    <p class="text-sm text-gray-600 mb-6">Based on Mr. Lim's pain points, the system design should explicitly address the following:</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start hover:shadow-md transition-shadow">
+                            <i class="fas fa-brain text-primary text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <strong class="text-dark text-sm block mb-1">Reduce cognitive load</strong>
+                                <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded inline-block font-semibold">Recognition rather than recall</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start hover:shadow-md transition-shadow">
+                            <i class="fas fa-cube text-primary text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <strong class="text-dark text-sm block mb-1">Provide visual mapping of environment</strong>
+                                <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded inline-block font-semibold">Match between system and real world</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start hover:shadow-md transition-shadow">
+                            <i class="fas fa-microphone text-primary text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <strong class="text-dark text-sm block mb-1">Support voice interaction to simplify control</strong>
+                                <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded inline-block font-semibold">Flexibility and efficiency of use</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start hover:shadow-md transition-shadow">
+                            <i class="fas fa-bolt text-primary text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <strong class="text-dark text-sm block mb-1">Provide immediate feedback for actions</strong>
+                                <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded inline-block font-semibold">Visibility of system status</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Human Capabilities & HCI Design Principles -->
+    <section id="principles" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <!-- 1. 优化后的主标题 -->
+                <h2 class="text-3xl font-bold text-dark mb-4">Design Principles Based on Human Capabilities and Nielsen's Heuristics</h2>
+                <!-- 优化：更高级的开场引导句 -->
+                <p class="text-gray-600 leading-relaxed text-lg">Our design decisions are grounded in Human-Computer Interaction (HCI) theories, particularly Nielsen’s Usability Heuristics, to ensure the system is intuitive, safe, and accessible for elderly users.</p>
+            </div>
+
+            <!-- 2. Human Capabilities (横排3卡片结构) -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-8 text-center flex items-center justify-center text-dark"><i class="fas fa-users-cog text-secondary mr-3"></i> Understanding Elderly Users</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center text-2xl mb-6"><i class="fas fa-brain"></i></div>
+                        <h4 class="font-bold text-dark mb-3 text-lg">Cognitive Capabilities (Memory)</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Elderly users often experience reduced working memory capacity.</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mt-3 pt-3 border-t border-gray-200">To address this, SmartSphere uses a visual room interface that displays appliance states directly within a spatial layout. This acts as an external memory aid, eliminating the need to remember device names or statuses.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center text-2xl mb-6"><i class="fas fa-eye"></i></div>
+                        <h4 class="font-bold text-dark mb-3 text-lg">Perceptual Capabilities (Vision)</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Age-related visual decline can make small icons and low-contrast interfaces difficult to read.</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mt-3 pt-3 border-t border-gray-200">The interface therefore uses large icons, high-contrast colors, and clear typography to improve visual accessibility.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center text-2xl mb-6"><i class="fas fa-hand-paper"></i></div>
+                        <h4 class="font-bold text-dark mb-3 text-lg">Physical Capabilities (Motor)</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Reduced motor precision can make small touch targets difficult to interact with.</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mt-3 pt-3 border-t border-gray-200">SmartSphere addresses this by using large interactive elements and voice commands, allowing users to control devices without complex navigation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bridge Text (连接分析与设计) -->
+            <div class="flex flex-col items-center justify-center my-16 relative">
+                <div class="absolute w-full h-px bg-gray-200 top-1/2 -z-10"></div>
+                <span class="bg-white px-8 py-2 text-lg font-bold text-primary italic text-center rounded-full border border-primary/20 shadow-sm">
+                    These user capabilities inform the usability principles applied in the system design.
+                </span>
+                <i class="fas fa-arrow-down text-primary mt-4 text-xl bg-white px-2"></i>
+            </div>
+
+            <!-- 4. Nielsen's Heuristics (纵向列表，结构统一) -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4 text-center flex items-center justify-center text-dark"><i class="fas fa-ruler-combined text-primary mr-3"></i> Applying Nielsen’s Usability Heuristics</h3>
+                
+                <!-- 优化：新增一段对 Nielsen 原则的背景与适用性解释 -->
+                <p class="text-gray-600 text-center mb-10 max-w-3xl mx-auto leading-relaxed">
+                    Nielsen’s Usability Heuristics are widely recognized guidelines for evaluating and designing user interfaces. They focus on improving usability, reducing cognitive effort, and ensuring that systems remain intuitive and easy to understand. These principles are particularly suitable for elderly users because they emphasize clear feedback, consistency, error prevention, and reducing memory load.
+                </p>
+
+                <div class="space-y-6">
+                    
+                    <!-- Principle 1 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-2xl"><i class="fas fa-eye"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-dark mb-2">1. Visibility of System Status</h4>
+                            <p class="text-gray-800 font-medium mb-4">The system should always keep users informed about what is happening.</p>
+                            <div class="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block"><i class="fas fa-tools mr-1"></i> Implementation</span>
+                                <p class="text-sm text-gray-600 leading-relaxed">In SmartSphere, appliances that are active are visually highlighted in the 3D room using clear color indicators. When users interact with an appliance, the system immediately updates the visual state and provides voice confirmation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Principle 2 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-2xl"><i class="fas fa-clone"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-dark mb-2">2. Consistency and Standards</h4>
+                            <p class="text-gray-800 font-medium mb-4">Consistent interaction patterns help users learn the interface more easily.</p>
+                            <div class="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block"><i class="fas fa-tools mr-1"></i> Implementation</span>
+                                <p class="text-sm text-gray-600 leading-relaxed">SmartSphere maintains consistent icon styles, layout structures, and voice command formats across all appliances.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Principle 3 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-2xl"><i class="fas fa-brain"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-dark mb-2">3. Recognition Rather Than Recall</h4>
+                            <p class="text-gray-800 font-medium mb-4">Interfaces should reduce the need for users to remember information.</p>
+                            <div class="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block"><i class="fas fa-tools mr-1"></i> Implementation</span>
+                                <p class="text-sm text-gray-600 leading-relaxed">SmartSphere presents appliances directly within a visual room layout that mirrors the real environment, allowing users to recognize devices visually instead of recalling device names.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Principle 4 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-2xl"><i class="fas fa-comment-dots"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-dark mb-2">4. Feedback</h4>
+                            <p class="text-gray-800 font-medium mb-4">Immediate feedback helps users understand the result of their actions.</p>
+                            <div class="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block"><i class="fas fa-tools mr-1"></i> Implementation</span>
+                                <p class="text-sm text-gray-600 leading-relaxed">SmartSphere provides both visual feedback (highlighting appliances) and audio feedback (voice confirmation) after user interactions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Principle 5 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-2xl"><i class="fas fa-shield-alt"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-dark mb-2">5. Error Prevention</h4>
+                            <p class="text-gray-800 font-medium mb-4">The system should prevent errors before they occur.</p>
+                            <div class="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block"><i class="fas fa-tools mr-1"></i> Implementation</span>
+                                <p class="text-sm text-gray-600 leading-relaxed">SmartSphere includes safety features such as automatic device shutdown and context-aware alerts to prevent potential hazards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storyboard -->
+    <section id="storyboard" class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-dark mb-4">User Interaction Storyboard</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl mx-auto text-center text-lg">
+                This storyboard illustrates a typical interaction scenario between an elderly user and SmartSphere when a potential safety hazard occurs at home.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 lg:gap-6">
+                <!-- Frame 1 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow relative pt-8">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-dark text-white rounded-full flex items-center justify-center font-bold shadow-md border-2 border-white z-10">1</div>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500 text-2xl mb-3"><i class="fas fa-fire-burner"></i></div>
+                        <h4 class="font-bold text-dark leading-tight text-sm">User Situation</h4>
+                    </div>
+                    <div class="mt-auto bg-gray-50 rounded-xl p-3 border border-gray-100">
+                        <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-user mr-1"></i> User Action</span>
+                        <p class="text-xs text-gray-700 leading-relaxed">Madam Lee finishes cooking and leaves the kitchen, forgetting that the stove is still on.</p>
+                    </div>
+                </div>
+
+                <!-- Frame 2 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow relative pt-8">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-dark text-white rounded-full flex items-center justify-center font-bold shadow-md border-2 border-white z-10">2</div>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-red-500 text-2xl mb-3"><i class="fas fa-search"></i></div>
+                        <h4 class="font-bold text-dark leading-tight text-sm">System Detection</h4>
+                    </div>
+                    <div class="mt-auto bg-blue-50/50 rounded-xl p-3 border border-blue-100/50">
+                        <span class="text-[10px] font-bold text-secondary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-robot mr-1"></i> System Response</span>
+                        <p class="text-xs text-gray-700 leading-relaxed">The system detects that the stove has been left on for an unusually long time. A safety alert is triggered with both visual and voice notifications.</p>
+                    </div>
+                </div>
+
+                <!-- Frame 3 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow relative pt-8">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-dark text-white rounded-full flex items-center justify-center font-bold shadow-md border-2 border-white z-10">3</div>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-2xl mb-3"><i class="fas fa-microphone"></i></div>
+                        <h4 class="font-bold text-dark leading-tight text-sm">User Interaction</h4>
+                    </div>
+                    <div class="mt-auto space-y-2">
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                            <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-user mr-1"></i> User Action</span>
+                            <p class="text-xs text-gray-700 leading-relaxed">Madam Lee hears the alert and simply says: "Turn off the stove."</p>
+                        </div>
+                        <div class="bg-blue-50/50 rounded-xl p-3 border border-blue-100/50">
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-robot mr-1"></i> System Response</span>
+                            <p class="text-xs text-gray-700 leading-relaxed">The system recognizes the voice command.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frame 4 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow relative pt-8">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-dark text-white rounded-full flex items-center justify-center font-bold shadow-md border-2 border-white z-10">4</div>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-14 h-14 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-500 text-2xl mb-3"><i class="fas fa-cogs"></i></div>
+                        <h4 class="font-bold text-dark leading-tight text-sm">System Execution</h4>
+                    </div>
+                    <div class="mt-auto bg-blue-50/50 rounded-xl p-3 border border-blue-100/50">
+                        <span class="text-[10px] font-bold text-secondary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-robot mr-1"></i> System Response</span>
+                        <p class="text-xs text-gray-700 leading-relaxed">SmartSphere processes the command and automatically turns off the stove. The virtual room interface immediately updates the device status.</p>
+                    </div>
+                </div>
+
+                <!-- Frame 5 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow relative pt-8">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-dark text-white rounded-full flex items-center justify-center font-bold shadow-md border-2 border-white z-10">5</div>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center text-green-500 text-2xl mb-3"><i class="fas fa-shield-alt"></i></div>
+                        <h4 class="font-bold text-dark leading-tight text-sm">System Feedback</h4>
+                    </div>
+                    <div class="mt-auto space-y-2">
+                        <div class="bg-blue-50/50 rounded-xl p-3 border border-blue-100/50">
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-robot mr-1"></i> System Response</span>
+                            <p class="text-xs text-gray-700 leading-relaxed">The system confirms: "The stove has been turned off."</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                            <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block flex items-center"><i class="fas fa-heart mr-1"></i> User Feeling</span>
+                            <p class="text-xs text-gray-700 leading-relaxed">Madam Lee feels reassured that her home is safe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Low-Fidelity Sketches Section -->
+    <section id="sketches" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-3xl font-bold text-dark mb-4">Low-Fidelity Sketches & Wireframes</h2>
+                <p class="text-gray-600 mb-6">Before applying visual design, we mapped out the information architecture using low-fidelity wireframes to ensure the layout strictly caters to elderly users' cognitive and physical capabilities.</p>
+                <!-- 新增：明确标示应用了 Nielsen 原则的高级声明句 -->
+                <p class="text-gray-700 font-medium text-lg border-l-4 border-primary bg-primary/5 p-4 rounded-r-lg text-left inline-block">
+                    These annotations highlight how specific interface elements implement Nielsen’s usability heuristics to improve accessibility for elderly users.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-24 lg:gap-32">
+                <!-- WIREFRAME 1: Home Layout -->
+                <div class="relative flex flex-col items-center w-full max-w-5xl mx-auto">
+                    <!-- The Phone -->
+                    <div class="w-[300px] h-[640px] bg-gray-50 rounded-[40px] border-4 border-gray-300 shadow-sm p-5 flex flex-col relative overflow-hidden transition-transform duration-500 hover:-translate-y-1 z-10">
+                        <!-- Top Bar -->
+                        <div class="w-1/3 h-3 bg-gray-200 rounded mb-2 mt-4"></div>
+                        <div class="w-2/3 h-6 bg-gray-300 rounded mb-6"></div>
+                        <!-- 3D Room Placeholder -->
+                        <div class="w-full h-48 border-2 border-dashed border-gray-300 bg-white rounded-2xl mb-5 flex flex-col items-center justify-center text-gray-400">
+                            <i class="fas fa-cube text-4xl mb-3"></i>
+                            <span class="text-sm font-medium">3D View Area</span>
+                        </div>
+                        <!-- Away Mode -->
+                        <div class="w-full h-14 border-2 border-gray-200 bg-white rounded-xl mb-5 flex items-center px-4">
+                            <div class="w-6 h-6 bg-gray-200 rounded-full mr-4"></div>
+                            <div class="w-1/2 h-3 bg-gray-200 rounded"></div>
+                        </div>
+                        <!-- Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-auto">
+                            <div class="h-20 border-2 border-gray-200 bg-white rounded-xl"></div>
+                            <div class="h-20 border-2 border-gray-200 bg-white rounded-xl"></div>
+                            <div class="h-20 border-2 border-gray-200 bg-white rounded-xl"></div>
+                            <div class="h-20 border-2 border-gray-200 bg-white rounded-xl"></div>
+                        </div>
+                        <!-- Bottom Nav -->
+                        <div class="absolute bottom-0 left-0 w-full h-20 border-t-2 border-gray-200 bg-white flex justify-between px-10 items-center">
+                            <div class="w-8 h-8 bg-gray-200 rounded-md"></div>
+                            <!-- Mic Button Placeholder -->
+                            <div class="w-16 h-16 bg-gray-300 rounded-full absolute left-1/2 transform -translate-x-1/2 -top-6 border-[6px] border-white flex items-center justify-center shadow-sm">
+                                <i class="fas fa-microphone text-gray-500 text-xl"></i>
+                            </div>
+                            <div class="w-8 h-8 bg-gray-200 rounded-md"></div>
+                        </div>
+                    </div>
+                    <h4 class="mt-8 font-bold text-xl text-center text-gray-700">Wireframe: Home Layout</h4>
+
+                    <!-- Desktop Annotations (Floating Cards with CSS Arrows) -->
+                    <!-- 1. 3D View (Left) -->
+                    <div class="hidden md:block absolute right-[calc(50%+170px)] top-[140px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -right-2 transform -translate-y-1/2 w-4 h-4 bg-white border-t border-r border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-primary uppercase tracking-wider mb-1 block">Match System & Real World</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">The virtual room visually represents the real environment.</p>
+                    </div>
+
+                    <!-- 4. Status (Left) -> Moved up to point to ON/OFF indicator -->
+                    <div class="hidden md:block absolute right-[calc(50%+170px)] top-[320px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -right-2 transform -translate-y-1/2 w-4 h-4 bg-white border-t border-r border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-emerald-500 uppercase tracking-wider mb-1 block">Visibility of System Status</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">Users can immediately see whether devices are ON or OFF.</p>
+                    </div>
+
+                    <!-- 2. Large Buttons (Right) -> Moved down to point to appliance grid -->
+                    <div class="hidden md:block absolute left-[calc(50%+170px)] top-[410px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -left-2 transform -translate-y-1/2 w-4 h-4 bg-white border-b border-l border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-secondary uppercase tracking-wider mb-1 block">Recognition Rather Than Recall</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">Users can recognize appliances visually instead of remembering device names.</p>
+                    </div>
+
+                    <!-- 3. Big Mic (Right) - 改为标准的 Nielsen 原则 -->
+                    <div class="hidden md:block absolute left-[calc(50%+170px)] bottom-[40px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -left-2 transform -translate-y-1/2 w-4 h-4 bg-white border-b border-l border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-amber-500 uppercase tracking-wider mb-1 block">Flexibility & Efficiency of Use</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">Large touch targets make interaction easier for elderly users.</p>
+                    </div>
+
+                    <!-- Mobile Fallback List -->
+                    <div class="md:hidden mt-8 w-full max-w-[300px] space-y-3">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-primary">
+                            <span class="text-[10px] font-bold text-primary uppercase block mb-1">Match System & Real World</span>
+                            <p class="text-xs text-gray-600">The virtual room visually represents the real environment.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-secondary">
+                            <span class="text-[10px] font-bold text-secondary uppercase block mb-1">Recognition Rather Than Recall</span>
+                            <p class="text-xs text-gray-600">Users can recognize appliances visually instead of remembering device names.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-emerald-500">
+                            <span class="text-[10px] font-bold text-emerald-500 uppercase block mb-1">Visibility of System Status</span>
+                            <p class="text-xs text-gray-600">Users can immediately see whether devices are ON or OFF.</p>
+                        </div>
+                        <!-- 改为标准的 Nielsen 原则 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-amber-500">
+                            <span class="text-[10px] font-bold text-amber-500 uppercase block mb-1">Flexibility & Efficiency of Use</span>
+                            <p class="text-xs text-gray-600">Large touch targets make interaction easier for elderly users.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIREFRAME 2: 3D Interaction -->
+                <div class="relative flex flex-col items-center w-full max-w-5xl mx-auto">
+                    <!-- The Phone -->
+                    <div class="w-[300px] h-[640px] bg-gray-50 rounded-[40px] border-4 border-gray-300 shadow-sm p-5 flex flex-col relative overflow-hidden transition-transform duration-500 hover:-translate-y-1 z-10">
+                         <!-- Top Bar -->
+                        <div class="w-1/3 h-3 bg-gray-200 rounded mb-2 mt-4"></div>
+                        <div class="w-1/2 h-6 bg-gray-300 rounded mb-10"></div>
+                        <!-- Instructions -->
+                        <div class="w-2/3 h-3 bg-gray-200 rounded mb-3 mx-auto"></div>
+                        <div class="w-1/2 h-3 bg-gray-200 rounded mb-10 mx-auto"></div>
+                        <!-- 3D Model Big Placeholder -->
+                        <div class="w-full h-72 border-2 border-dashed border-gray-300 bg-white rounded-2xl flex flex-col items-center justify-center text-gray-400 mb-auto">
+                            <i class="fas fa-cubes text-6xl mb-5"></i>
+                            <span class="text-sm font-medium">Interactive Room Model</span>
+                        </div>
+                        <!-- Bottom Nav -->
+                        <div class="absolute bottom-0 left-0 w-full h-20 border-t-2 border-gray-200 bg-white flex justify-between px-10 items-center">
+                            <div class="w-8 h-8 bg-gray-200 rounded-md"></div>
+                            <div class="w-16 h-16 bg-gray-300 rounded-full absolute left-1/2 transform -translate-x-1/2 -top-6 border-[6px] border-white flex items-center justify-center shadow-sm">
+                                <i class="fas fa-microphone text-gray-500 text-xl"></i>
+                            </div>
+                            <div class="w-8 h-8 bg-gray-200 rounded-md"></div>
+                        </div>
+                    </div>
+                    <h4 class="mt-8 font-bold text-xl text-center text-gray-700">Wireframe: 3D Interaction</h4>
+
+                    <!-- Desktop Annotations (Floating Cards with CSS Arrows) -->
+                    <!-- 1. Interactive Room (Left) -->
+                    <div class="hidden md:block absolute right-[calc(50%+170px)] top-[260px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -right-2 transform -translate-y-1/2 w-4 h-4 bg-white border-t border-r border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-primary uppercase tracking-wider mb-1 block">Match System & Real World</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">The interface mirrors the physical layout of the home.</p>
+                    </div>
+
+                    <!-- 2. Recognition Rather Than Recall (Right - Repositioned to point to 3D room) -->
+                    <div class="hidden md:block absolute left-[calc(50%+170px)] top-[160px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -left-2 transform -translate-y-1/2 w-4 h-4 bg-white border-b border-l border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-amber-500 uppercase tracking-wider mb-1 block">Recognition Rather Than Recall</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">Users recognize appliances visually in the 3D environment rather than remembering device lists.</p>
+                    </div>
+
+                    <!-- 3. Visual Feedback (Right) -->
+                    <div class="hidden md:block absolute left-[calc(50%+170px)] top-[360px] w-56 lg:w-64 bg-white p-4 rounded-2xl shadow-xl border border-gray-200 z-20">
+                        <div class="absolute top-1/2 -left-2 transform -translate-y-1/2 w-4 h-4 bg-white border-b border-l border-gray-200 rotate-45"></div>
+                        <span class="text-[10px] lg:text-xs font-bold text-indigo-500 uppercase tracking-wider mb-1 block">Feedback</span>
+                        <p class="text-xs text-gray-600 font-medium leading-relaxed">The interface visually updates device states after commands.</p>
+                    </div>
+
+                    <!-- Mobile Fallback List -->
+                    <div class="md:hidden mt-8 w-full max-w-[300px] space-y-3">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-primary">
+                            <span class="text-[10px] font-bold text-primary uppercase block mb-1">Match System & Real World</span>
+                            <p class="text-xs text-gray-600">The interface mirrors the physical layout of the home.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-indigo-500">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase block mb-1">Feedback</span>
+                            <p class="text-xs text-gray-600">The interface visually updates device states after commands.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-amber-500">
+                            <span class="text-[10px] font-bold text-amber-500 uppercase block mb-1">Recognition Rather Than Recall</span>
+                            <p class="text-xs text-gray-600">Users recognize appliances visually in the 3D environment rather than remembering device lists.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prototype UI Showcase -->
+    <section id="prototype" class="py-20 bg-white border-t border-gray-100 overflow-hidden">
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-dark mb-4">High-Fidelity UI Prototype</h2>
+                <!-- 1. HCI 导向的段落描述 -->
+                <p class="text-gray-600 leading-relaxed text-lg">
+                    The high-fidelity prototype demonstrates how SmartSphere’s usability principles and human-centered design decisions are implemented in the final interface. The design prioritizes visibility, recognition, and accessibility to support elderly users in controlling smart home devices safely and easily.
+                </p>
+            </div>
+
+            <!-- 专业小标题 -->
+            <h3 class="text-lg font-bold text-center text-primary uppercase tracking-widest mb-16 flex items-center justify-center">
+                <i class="fas fa-mobile-alt mr-3"></i> Prototype Interface Screens
+            </h3>
+
+            <div class="flex flex-col lg:flex-row justify-center items-center lg:items-start gap-16 lg:gap-24 xl:gap-32">
+                
+                <!-- App Screen 1 (Dashboard) -->
+                <div class="relative flex flex-col items-center group w-full max-w-[300px]">
+                    <!-- Phone Frame -->
+                    <div class="relative w-[300px] h-[640px] bg-gray-50 rounded-[40px] border-[8px] border-gray-200 overflow-hidden shadow-xl transition-transform duration-500 group-hover:-translate-y-2 z-10">
+                        <img src="image_8274fe.png" alt="Home Dashboard" onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full bg-gray-200 flex flex-col items-center justify-center text-gray-500 p-6 text-center text-sm font-medium\'><i class=\'fas fa-image text-4xl mb-3 text-gray-400\'></i>Missing Image<br/><br/><span class=\'text-xs text-gray-400\'>Please place<br/><b>image_8274fe.png</b><br/>in the same folder</span></div>'" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- 界面描述 -->
+                    <h4 class="mt-8 font-bold text-xl text-dark text-center">Home Dashboard</h4>
+                    <p class="text-sm text-gray-600 text-center mt-3 max-w-xs leading-relaxed">
+                        The dashboard uses a card-based layout where appliances clearly show their ON/OFF status, supporting the principle of visibility of system status. Large touch targets reduce interaction difficulty for elderly users with reduced motor control.
+                    </p>
+
+                    <!-- 左侧显式箭头标注 (Desktop) -->
+                    <!-- Annotation 1: ON/OFF Status -->
+                    <div class="hidden xl:flex absolute right-[105%] top-[25%] w-64 items-center z-20">
+                        <div class="bg-white p-4 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                            <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider mb-1 block">Visibility of System Status</span>
+                            <p class="text-xs text-gray-600 font-medium leading-relaxed">Clear indicators help users instantly understand appliance status.</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-2xl text-emerald-500 ml-3 drop-shadow-sm"></i>
+                    </div>
+                    <!-- Annotation 2: Large Buttons -->
+                    <div class="hidden xl:flex absolute right-[105%] top-[55%] w-64 items-center z-20">
+                        <div class="bg-white p-4 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                            <span class="text-xs font-bold text-amber-500 uppercase tracking-wider mb-1 block">Large Touch Targets</span>
+                            <p class="text-xs text-gray-600 font-medium leading-relaxed">Supports elderly users with reduced motor control.</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-2xl text-amber-500 ml-3 drop-shadow-sm"></i>
+                    </div>
+
+                    <!-- Mobile Fallback for Dashboard Annotations -->
+                    <div class="xl:hidden mt-6 w-full space-y-3">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-emerald-500">
+                            <span class="text-[10px] font-bold text-emerald-500 uppercase block mb-1">Visibility of System Status</span>
+                            <p class="text-xs text-gray-600">Clear indicators help users instantly understand appliance status.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-amber-500">
+                            <span class="text-[10px] font-bold text-amber-500 uppercase block mb-1">Large Touch Targets</span>
+                            <p class="text-xs text-gray-600">Supports elderly users with reduced motor control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Screen 2 (3D Space) -->
+                <div class="relative flex flex-col items-center group w-full max-w-[300px]">
+                    <!-- Phone Frame -->
+                    <div class="relative w-[300px] h-[640px] bg-gray-50 rounded-[40px] border-[8px] border-gray-200 overflow-hidden shadow-xl transition-transform duration-500 group-hover:-translate-y-2 z-10">
+                        <img src="image_827218.png" alt="3D Space Interactive" onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full bg-gray-200 flex flex-col items-center justify-center text-gray-500 p-6 text-center text-sm font-medium\'><i class=\'fas fa-image text-4xl mb-3 text-gray-400\'></i>Missing Image<br/><br/><span class=\'text-xs text-gray-400\'>Please place<br/><b>image_827218.png</b><br/>in the same folder</span></div>'" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- 界面描述 -->
+                    <h4 class="mt-8 font-bold text-xl text-dark text-center">Interactive 3D Space</h4>
+                    <p class="text-sm text-gray-600 text-center mt-3 max-w-xs leading-relaxed">
+                        The interactive 3D room visually represents appliances in their real spatial positions. This supports the principle of recognition rather than recall, allowing users to identify devices visually instead of remembering device names, which significantly reduces cognitive load.
+                    </p>
+
+                    <!-- 右侧显式箭头标注 (Desktop) -->
+                    <!-- Annotation 3: 3D Room -->
+                    <div class="hidden xl:flex absolute left-[105%] top-[30%] w-64 items-center z-20">
+                        <i class="fas fa-arrow-left text-2xl text-secondary mr-3 drop-shadow-sm"></i>
+                        <div class="bg-white p-4 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                            <span class="text-xs font-bold text-secondary uppercase tracking-wider mb-1 block">Recognition Rather Than Recall</span>
+                            <p class="text-xs text-gray-600 font-medium leading-relaxed">Users identify appliances visually instead of remembering device names.</p>
+                        </div>
+                    </div>
+                    <!-- Annotation 4: Highlight / Feedback (位置调整到 45% 更靠近中间) -->
+                    <div class="hidden xl:flex absolute left-[105%] top-[45%] w-64 items-center z-20">
+                        <i class="fas fa-arrow-left text-2xl text-indigo-500 mr-3 drop-shadow-sm"></i>
+                        <div class="bg-white p-4 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                            <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-1 block">Feedback</span>
+                            <p class="text-xs text-gray-600 font-medium leading-relaxed">System highlights appliances to confirm user actions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Fallback for 3D Space Annotations -->
+                    <div class="xl:hidden mt-6 w-full space-y-3">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-secondary">
+                            <span class="text-[10px] font-bold text-secondary uppercase block mb-1">Recognition Rather Than Recall</span>
+                            <p class="text-xs text-gray-600">Users identify appliances visually instead of remembering device names.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 border-l-4 border-l-indigo-500">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase block mb-1">Feedback</span>
+                            <p class="text-xs text-gray-600">System highlights appliances to confirm user actions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部高分总结句 (Light Theme) -->
+            <div class="mt-20 max-w-4xl mx-auto text-center bg-gray-50 p-6 md:p-8 rounded-3xl border border-gray-200">
+                <i class="fas fa-quote-left text-primary/30 text-3xl mb-4"></i>
+                <p class="text-lg md:text-xl text-gray-700 font-medium italic leading-relaxed">
+                    "These prototype interfaces demonstrate how SmartSphere applies usability principles and human-centered design to create an accessible smart home system for elderly users."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation & Testing -->
+    <section id="evaluation" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- 头部：标题、副标题与参与者信息 -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Evaluation & Usability Testing</h2>
+                <p class="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
+                    To evaluate the usability of SmartSphere, we conducted heuristic evaluation and task-based user testing.
+                </p>
+                <div class="inline-flex items-center bg-blue-50 border border-blue-200 text-blue-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm">
+                    <i class="fas fa-users mr-3 text-blue-500 text-lg"></i> 
+                    Participants: 3 users simulating elderly users (age 60+).
+                </div>
+            </div>
+
+            <!-- 第一块：Evaluation Methods -->
+            <div class="mb-14">
+                <h3 class="text-2xl font-bold mb-6 text-dark flex items-center border-b border-gray-100 pb-3">
+                    <i class="fas fa-clipboard-check text-primary mr-3"></i> 1. Evaluation Methods
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-dark mb-3 flex items-center">
+                            <i class="fas fa-search text-gray-400 mr-2"></i> Heuristic Evaluation
+                        </h4>
+                        <p class="text-sm text-gray-600 font-medium mb-3">using Nielsen’s Usability Heuristics</p>
+                        <p class="text-sm text-gray-500 leading-relaxed pt-3 border-t border-gray-200">
+                            Heuristic evaluation was conducted by the design team to identify usability issues related to visibility, consistency, and feedback.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-dark mb-3 flex items-center">
+                            <i class="fas fa-tasks text-gray-400 mr-2"></i> Task-Based User Testing
+                        </h4>
+                        <p class="text-sm text-gray-600 font-medium mb-3">with representative users</p>
+                        <p class="text-sm text-gray-500 leading-relaxed pt-3 border-t border-gray-200">
+                            Task-based testing was conducted with participants simulating elderly users to observe real-world interactions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二块：User Tasks -->
+            <div class="mb-14">
+                <h3 class="text-2xl font-bold mb-6 text-dark flex items-center border-b border-gray-100 pb-3">
+                    <i class="fas fa-list-ul text-secondary mr-3"></i> 2. User Testing Tasks
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white border-2 border-gray-100 p-6 rounded-2xl shadow-sm hover:border-secondary transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-secondary/5 rounded-bl-full"></div>
+                        <span class="text-xs font-bold text-secondary uppercase tracking-wider mb-2 block">Task 1</span>
+                        <p class="text-gray-800 font-medium">Check the status of a home appliance.</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-100 p-6 rounded-2xl shadow-sm hover:border-secondary transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-secondary/5 rounded-bl-full"></div>
+                        <span class="text-xs font-bold text-secondary uppercase tracking-wider mb-2 block">Task 2</span>
+                        <p class="text-gray-800 font-medium">Turn off the stove using voice command.</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-100 p-6 rounded-2xl shadow-sm hover:border-secondary transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-secondary/5 rounded-bl-full"></div>
+                        <span class="text-xs font-bold text-secondary uppercase tracking-wider mb-2 block">Task 3</span>
+                        <p class="text-gray-800 font-medium">Locate an appliance in the 3D room interface.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第三块：Problems Identified (表格) -->
+            <div class="mb-14">
+                <h3 class="text-2xl font-bold mb-6 text-dark flex items-center border-b border-gray-100 pb-3">
+                    <i class="fas fa-exclamation-triangle text-orange-500 mr-3"></i> 3. Problems Identified
+                </h3>
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="min-w-full divide-y divide-gray-200 text-left">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider w-1/3">Problem</th>
+                                <th scope="col" class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Cause</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                        <span class="font-bold text-gray-800">Small microphone button</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-gray-600">Difficult for elderly users with reduced motor control to tap accurately.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                        <span class="font-bold text-gray-800">Unclear system feedback</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-gray-600">Users were unsure whether the voice command succeeded.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 第四块：Design Improvements (表格) -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6 text-dark flex items-center border-b border-gray-100 pb-3">
+                    <i class="fas fa-tools text-primary mr-3"></i> 4. Design Improvements
+                </h3>
+                <div class="bg-white border border-green-100 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="min-w-full divide-y divide-green-100 text-left">
+                        <thead class="bg-green-50/50">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-xs font-bold text-green-800 uppercase tracking-wider w-1/2">Improvement</th>
+                                <th scope="col" class="px-6 py-4 text-xs font-bold text-green-800 uppercase tracking-wider">HCI Principle / Capability</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr class="hover:bg-green-50/30 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span class="font-bold text-gray-800">Enlarged microphone button</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                                        Motor capability
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-green-50/30 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span class="font-bold text-gray-800">Added voice + visual confirmation</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                                        Feedback principle
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section id="demo" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Live Demonstration</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Watch SmartSphere in action. This demonstration highlights the core interaction loop: detecting hazards, receiving voice commands, and providing immediate multi-modal feedback.</p>
+            </div>
+
+            <!-- Video Container -->
+            <div class="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border-4 border-white ring-1 ring-gray-200">
+                <!-- 实际的视频播放器标签 (删除了封面图，直接显示视频画面) -->
+                <video controls class="w-full h-full object-contain bg-black">
+                    <!-- 文件名已修改为您的 vedio.mp4 -->
+                    <source src="vedio.mp4" type="video/mp4">
+                    <div class="w-full h-full flex flex-col items-center justify-center text-white bg-gray-800 p-6">
+                        <i class="fas fa-video-slash text-4xl mb-3"></i>
+                        <p>Video not found. Please ensure <b>vedio.mp4</b> is in the same folder.</p>
+                    </div>
+                </video>
+            </div>
+
+            <!-- Key Features Highlight -->
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <i class="fas fa-microphone text-primary text-2xl mb-3"></i>
+                    <h4 class="font-bold text-dark mb-2">1. Voice Interaction</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Observe how the user bypasses complex menus by simply speaking natural commands, reducing physical strain.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <i class="fas fa-cube text-secondary text-2xl mb-3"></i>
+                    <h4 class="font-bold text-dark mb-2">2. 3D Digital Twin</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Notice the spatial mapping mirroring the real-world room, leveraging recognition over recall.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <i class="fas fa-bolt text-amber-500 text-2xl mb-3"></i>
+                    <h4 class="font-bold text-dark mb-2">3. Immediate Feedback</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Watch for the visual glow and voice confirmation immediately following an action, ensuring system visibility.</p>
+                </div>
+            </div>
+            
+            <!-- Links / Buttons -->
+            <div class="mt-12 flex flex-wrap justify-center gap-4">
+                <a href="#" class="flex items-center px-6 py-3 bg-white text-gray-800 font-medium rounded-full shadow-sm border border-gray-200 hover:bg-gray-50 hover:text-primary transition-all">
+                    <i class="fab fa-figma mr-2 text-primary"></i> View Figma Prototype
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 bg-white text-gray-800 font-medium rounded-full shadow-sm border border-gray-200 hover:bg-gray-50 hover:text-red-500 transition-all">
+                    <i class="fas fa-file-pdf mr-2 text-red-500"></i> Download Full Report
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Conclusion</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    SmartSphere demonstrates how Human-Computer Interaction principles can be applied to design accessible smart home systems for elderly users.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Design Contribution -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-shadow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-object-group"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-dark mb-3">Design Contribution</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed text-left">
+                        SmartSphere proposes a user-centered smart home interface that integrates a visual room representation with voice interaction. By applying Nielsen’s usability heuristics and considering human cognitive and physical capabilities, the system reduces cognitive load and simplifies appliance control for elderly users.
+                    </p>
+                </div>
+                
+                <!-- Societal Impact -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-shadow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-dark mb-3">Societal Impact</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed text-left">
+                        The system supports independent living for elderly individuals by improving safety and accessibility in home environments. Features such as automatic hazard detection and simplified interaction reduce the risk of accidents and enhance overall quality of life.
+                    </p>
+                </div>
+                
+                <!-- Future Work -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-shadow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-500 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-dark mb-3">Future Work</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed text-left">
+                        Future development may include real IoT device integration, more advanced voice recognition, and large-scale usability testing with elderly participants to further refine the interaction design.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Final Statement (Academic Highlight) -->
+            <div class="max-w-4xl mx-auto text-center bg-gradient-to-br from-primary/5 to-secondary/5 p-8 md:p-12 rounded-3xl border border-primary/10 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full z-0"></div>
+                <div class="relative z-10">
+                    <p class="text-lg md:text-xl text-gray-700 font-medium mb-6 leading-relaxed">
+                        SmartSphere illustrates how thoughtful HCI design can transform complex smart home technologies into accessible tools for elderly users.
+                    </p>
+                    <div class="w-16 h-1 bg-primary/20 mx-auto mb-6 rounded-full"></div>
+                    <p class="text-xl md:text-2xl text-primary font-bold italic leading-relaxed drop-shadow-sm">
+                        "This project highlights the importance of integrating human-centered design principles into emerging technologies."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusion -->
+    <footer class="bg-dark text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg mx-auto mb-4">S</div>
+                <h2 class="text-2xl font-bold mb-2">SmartSphere</h2>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex justify-center items-center">
+                <div class="text-gray-500">
+                    <span class="text-sm tracking-wide">Universiti Teknologi PETRONAS</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for mobile menu -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Scrollspy for navigation highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const navHeight = 120; // Offset to trigger slightly before reaching the section
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= (sectionTop - navHeight)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // If user is at the very top (Hero section), remove active state
+            if (window.scrollY < 200) {
+                current = '';
+            }
+
+            // Update Desktop Nav
+            document.querySelectorAll('.desktop-nav a').forEach(a => {
+                a.classList.remove('bg-primary/10', 'text-primary');
+                a.classList.add('text-gray-600');
+                if (current && a.getAttribute('href') === `#${current}`) {
+                    a.classList.remove('text-gray-600');
+                    a.classList.add('bg-primary/10', 'text-primary');
+                }
+            });
+            
+            // Update Mobile Nav
+            document.querySelectorAll('#mobile-menu a').forEach(a => {
+                a.classList.remove('bg-primary/10', 'text-primary', 'font-bold');
+                if (current && a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('bg-primary/10', 'text-primary', 'font-bold');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
